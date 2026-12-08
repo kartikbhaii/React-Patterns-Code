@@ -1,7 +1,9 @@
 import { useTheme } from "./hook/useTheme"
+import useBrandName from "./hook/useBrandName";
 
 function App() {
   const {theme, toggleTheme}  = useTheme();
+  const { brandName } = useBrandName();
 
   return (
    <div style={{
@@ -15,6 +17,9 @@ function App() {
       Hello
     </h1>
     <button onClick={toggleTheme}>toggle theme</button>
+
+    <h1>{brandName}</h1>
+
    </div>
   )
 }
