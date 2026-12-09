@@ -1,5 +1,5 @@
 
-import { useState, useOptimistic } from "react"
+import { useState, useOptimistic, startTransition } from "react"
 
 const LikeButton = ({postId, initialLikes = 0 }) => {
 
@@ -17,8 +17,7 @@ const LikeButton = ({postId, initialLikes = 0 }) => {
   const handleLike = async () => {
 
     // Applying the optimistic value immediately without waiting for the server response:-
-
-    // addOptimisticLikes(1);
+    addOptimisticLikes(1);
 
     // Waiting for the server response to update the no. of likes:-
     try {
@@ -31,7 +30,8 @@ const LikeButton = ({postId, initialLikes = 0 }) => {
   }
 
   return (
-    <button onClick={handleLike} style={{
+    // putting handleLike fn inside startTransition to use useOptimistic hook
+    <button onClick={()=>startTransition(async()=>handleLike())} style={{
       height:'500px',
       width: '500px'
     }}>
